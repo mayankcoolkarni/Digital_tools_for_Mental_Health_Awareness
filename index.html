@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Digital Tools for Mental Health Awareness</title>
+
+  <style>
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+      font-family: "Poppins", Arial, sans-serif;
+
+    }
+
+    body {
+
+      background: linear-gradient(180deg, #e3fdfd, #cbf1f5, #a6e3e9);
+
+      color: #033649;
+
+      line-height: 1.6;
+
+      overflow-x: hidden;
+
+    }
+
+    header {
+
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+
+      color: white;
+
+      text-align: center;
+
+      padding: 70px 20px 100px;
+
+      position: relative;
+
+      clip-path: ellipse(110% 100% at 50% 0%);
+
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+    }
+
+    header h1 {
+
+      font-size: 2.5rem;
+
+    }
+
+    header p {
+
+      font-size: 1.1rem;
+
+      margin-top: 10px;
+
+      letter-spacing: 0.5px;
+
+    }
+
+    header::before {
+
+      content: "🧠";
+
+      position: absolute;
+
+      top: 20px;
+
+      left: 20px;
+
+      font-size: 2.5rem;
+
+    }
+
+    marquee {
+
+      font-size: 18px;
+
+      font-weight: bold;
+
+      color: #004080;
+
+      background: #d4f3f7;
+
+      padding: 8px;
+
+    }
+
+    section {
+
+      padding: 40px 20px;
+
+      text-align: center;
+
+      max-width: 1000px;
+
+      margin: auto;
+
+    }
+
+    h2 {
+
+      color: #0077b6;
+
+      margin-bottom: 15px;
+
+    }
+
+    p {
+
+      font-size: 1.05rem;
+
+      color: #033649;
+
+    }
+
+    .button {
+
+      display: inline-block;
+
+      background: linear-gradient(90deg, #00b4db, #0083b0);
+
+      color: white;
+
+      padding: 12px 25px;
+
+      margin: 10px;
+
+      text-decoration: none;
+
+      border-radius: 10px;
+
+      font-size: 16px;
+
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    }
+
+    .button:hover {
+
+      transform: scale(1.05);
+
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+    }
+
+    .container {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+      gap: 25px;
+
+      max-width: 950px;
+
+      margin: auto;
+
+    }
+
+    .box {
+
+      background-color: white;
+
+      border-radius: 20px;
+
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+      padding: 25px;
+
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    }
+
+    .box:hover {
+
+      transform: translate(-6px);
+
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+    }
+
+    .box h3 {
+
+      color: #0077b6;
+
+      margin-bottom: 10px;
+
+    }
+
+    ul {
+
+      text-align: left;
+
+      list-style-type: "🌿 ";
+
+      padding-left: 20px;
+
+    }
+
+    #tool-info {
+
+      margin-top: 20px;
+
+      background: #e0f7fa;
+
+      padding: 20px;
+
+      border-radius: 10px;
+
+      font-size: 17px;
+
+      color: #004d61;
+
+    }
+
+    form {
+
+      background: #f9fdff;
+
+      padding: 25px;
+
+      border-radius: 15px;
+
+      max-width: 600px;
+
+      margin: auto;
+
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+      text-align: left;
+
+    }
+
+    label {
+
+      display: block;
+
+      margin-top: 15px;
+
+      font-weight: bold;
+
+      color: #004d61;
+
+    }
+
+    input[type="text"], textarea {
+
+      width: 100%;
+
+      padding: 10px;
+
+      margin-top: 5px;
+
+      border-radius: 6px;
+
+      border: 1px solid #ccc;
+
+    }
+
+    input[type="radio"] {
+
+      margin-right: 10px;
+
+    }
+
+    button {
+
+      margin-top: 20px;
+
+      padding: 12px 20px;
+
+      background: linear-gradient(90deg, #00b4db, #0083b0);
+
+      color: white;
+
+      border: none;
+
+      border-radius: 10px;
+
+      font-size: 16px;
+
+      cursor: pointer;
+
+      transition: background 0.3s ease;
+
+    }
+
+    button:hover {
+
+      background: #0077b6;
+
+    }
+
+    footer {
+
+      position: relative;
+
+      text-align: center;
+
+      padding: 60px 20px 30px;
+
+      color: white;
+
+      background: linear-gradient(135deg, #48c6ef, #6f86d6);
+
+      clip-path: ellipse(120% 100% at 50% 100%);
+
+      margin-top: 60px;
+
+    }
+
+    footer p {
+
+      margin-top: 20px;
+
+      font-size: 0.95rem;
+
+    }
+
+	   
+
+	   nav{
+
+      position:sticky; top:0; z-index:999;
+
+      background: rgba(90,14,204,0.95);
+
+      padding:10px 14px;
+
+      display:flex; align-items:center; gap:18px;
+
+      justify-content:center;
+
+      box-shadow:0 6px 18px rgba(90,14,204,0.12);
+
+    }
+
+    nav a{
+
+      color:#fff; text-decoration:none; font-weight:600; letter-spacing:0.2px;
+
+      padding:6px 10px; border-radius:8px; transition:background 160ms;
+
+    }
+
+    nav a:hover{ background: rgba(255,255,255,0.08) }
+
+  </style>
+
+</head>
+
+<body>
+
+
+
+  <marquee>* Digital Tools for Mental Health Awareness – Field Project * </marquee>
+
+<nav>
+
+    <a href="#about">About</a>
+
+    <a href="#tools">Tools</a>
+
+    <a href="#survey result">Surveyresult</a>
+
+    <a href="#learn more">learn more</a>
+
+  </nav>
+
+
+
+  <header>
+
+    <h1>Digital Tools for Mental Health Awareness</h1>
+
+    <p>By Avishkar & Aditi | Modern College</p>
+
+  </header>
+
+
+
+  
+
+   <section id="about" style="margin-top:18px;">  
+
+    <h2>About the Project</h2>
+
+   <p>This project focuses on spreading awareness about mental health using digital tools like websites, apps, social media campaigns, and surveys.</p>
+
+  </section>
+
+
+
+  <section>
+
+    <h2>Our Work</h2>
+
+    <a class="button" href="https://drive.google.com/file/d/1EMfH8S1sBLSchXa0v6fZqYNGy_3Xd9v1/view?usp=drive_link">📘 View PPT</a>
+
+  </section>
+
+<!-- 📘 In-Depth Insights Section -->
+
+<section id="insights" style="margin-top:30px;">
+
+  <h2>💡 In-Depth Insights from Our PPT</h2>
+
+
+
+  <!-- Awareness Need -->
+
+  <div class="slide-box" style="background:linear-gradient(135deg,#f8f2ff,#fff); border-left:6px solid #8D3CFF;">
+
+    <h3>🧠 The Critical Need for Mental Health Awareness</h3>
+
+    <p>One in four people worldwide experiences mental health challenges, yet stigma and lack of awareness prevent millions from seeking help. Traditional awareness methods often fail to reach vulnerable populations.</p>
+
+    <ul>
+
+      <li><b>450M+</b> People affected globally 🌍</li>
+
+      <li><b>75%</b> Treatment gap in low-income countries ⚠</li>
+
+      <li><b>60%</b> Youth impact — many not receiving needed help 👦👧</li>
+
+    </ul>
+
+  </div>
+
+
+
+  <!-- Digital Revolution -->
+
+  <div class="slide-box" style="background:linear-gradient(135deg,#f1e8ff,#faf7ff); border-left:6px solid #6A1B9A;">
+
+    <h3>💻 Digital Revolution in Mental Health</h3>
+
+    <p>Technology bridges gaps in mental health awareness, offering unprecedented reach and accessibility. Digital platforms democratize mental health education, making resources available 24/7 to anyone with internet access.</p>
+
+    <ul>
+
+      <li><b>Accessibility:</b> Breaking geographical barriers and time constraints 🌐</li>
+
+      <li><b>Anonymity:</b> Reducing stigma through private engagement 🔒</li>
+
+      <li><b>Scalability:</b> Reaching millions simultaneously 🚀</li>
+
+    </ul>
+
+  </div>
+
+
+
+  <!-- Mobile Apps -->
+
+  <div class="slide-box" style="background:linear-gradient(135deg,#f4f9ff,#ffffff); border-left:6px solid #4A90E2;">
+
+    <h3>📱 Mobile Apps: Mental Health in Your Pocket</h3>
+
+    <ul>
+
+      <li><b>01. Meditation & Mindfulness:</b> Apps like <b>Headspace</b> and <b>Calm</b> offer guided meditation, breathing exercises, and sleep stories to manage stress and anxiety. 🧘‍♀</li>
+
+      <li><b>02. Mood Tracking:</b> Tools like <b>Daylio</b> and <b>Sanvello</b> help users monitor emotional patterns, identify triggers, and track progress over time. 📊</li>
+
+      <li><b>03. Crisis Support:</b> Apps like <b>Crisis Text Line</b> provide immediate help through text-based counselling during emergencies. 📞</li>
+
+      <li><b>04. Therapy Tools:</b> CBT-based apps like <b>MindShift</b> offer interactive exercises and coping strategies. 💬</li>
+
+    </ul>
+
+  </div>
+
+</section>
+
+<style>
+
+#insights {
+
+  margin-top: 30px;
+
+  margin-bottom: 50px;
+
+}
+
+
+
+#insights .slide-box {
+
+  opacity: 0;
+
+  transform: translate(25px);
+
+  transition: all 0.6s ease;
+
+  margin-bottom: 35px; /* 🟣 Adds perfect space between boxes */
+
+  padding: 24px;        /* Adds breathing space inside */
+
+  border-radius: 14px;  /* Soft rounded corners */
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06); /* subtle shadow */
+
+}
+
+#insights .slide-box.show {
+
+  opacity: 1;
+
+  transform: translate(0);
+
+}
+
+</style>
+
+
+
+<script>
+
+  // ✅ Smooth fade-in effect on scroll for Insights boxes
+
+  window.addEventListener('scroll', ()=>{
+
+    document.querySelectorAll('#insights .slide-box').forEach(box=>{
+
+      const rect = box.getBoundingClientRect();
+
+      if(rect.top < window.innerHeight - 100){
+
+        box.classList.add('show');
+
+      }
+
+    });
+
+  });
+
+</script>
+
+
+
+
+
+    
+
+<section id="learn more" style="margin-top:18px;">
+
+ <section id="insights" style="margin-top:18px;">
+
+<h2>Learn More</h2>
+
+
+
+<div class="slide-box">
+
+  <h2>Objectives</h2>
+
+  <ul>
+
+    <li>To spread awareness about mental health</li>
+
+    <li>To study the role of digital tools in awareness</li>
+
+    <li>To conduct a survey and awareness session</li>
+
+  </ul>
+
+</div>
+
+
+
+<div class="slide-box">
+
+  <h2>Introduction</h2>
+
+  <p>Mental health is an essential part of overall well-being. Our project focuses on spreading awareness using digital platforms like websites, apps, and social media.</p>
+
+</div>
+
+
+
+<div class="slide-box">
+
+  <h2>Findings</h2>
+
+  <p>Survey results showed most students believe mental health is important but many had not used digital tools before. After our session, they understood its importance.</p>
+
+</div>
+
+
+
+<div class="slide-box">
+
+  <h2>Conclusion</h2>
+
+  <p>Digital tools are powerful to spread awareness. Our field project proved that awareness can reduce stigma and encourage open conversations about mental health.</p>
+
+</div>
+
+</section>
+
+</section>
+
+<section>
+
+<section id="tools" style="margin-top:18px;">
+
+  <h2>🧠 Digital Tools Information</h2>
+
+  <p>Click below to know about different tools used for mental health awareness.</p>
+
+
+
+  <button class="button" onclick="showInfo('mindfulness')">Mindfulness Apps</button>
+
+  <button class="button" onclick="showInfo('counseling')">Online Counseling</button>
+
+  <button class="button" onclick="showInfo('socialmedia')">Social Media Campaigns</button>
+
+  <button class="button" onclick="showInfo('surveys')">Online Surveys</button>
+
+
+
+  <div id="tool-info" style="margin-top:20px; background:#E6F0FF; padding:20px; border-radius:10px; font-size:17px; color:#003366;"></div>
+
+</section>
+
+
+
+<script>
+
+  function showInfo(tool) {
+
+    const infoBox = document.getElementById("tool-info");
+
+    let info = "";
+
+
+
+    if (tool === "mindfulness") {
+
+      info = "Mindfulness apps like Calm or Headspace help users manage anxiety and improve focus through guided meditation.";
+
+    } 
+
+    else if (tool === "counseling") {
+
+      info = "Online counseling platforms like BetterHelp and Talkspace provide access to licensed therapists through chat or video calls.";
+
+    } 
+
+    else if (tool === "socialmedia") {
+
+      info = "Social media campaigns on platforms like Instagram and YouTube help spread awareness using reels, posts, and influencer collaboration.";
+
+    } 
+
+    else if (tool === "surveys") {
+
+      info = "Online surveys (like Google Forms) collect people's opinions to understand their awareness levels and mental health needs.";
+
+    }
+
+
+
+    infoBox.innerHTML = info;
+
+  }
+
+</script>
+
+
+
+<section id="report-grid">
+
+  <h2>📖 Project Report Summary</h2>
+
+
+
+  <div class="grid-box">
+
+
+
+    <!-- Each Topic Box -->
+
+    <div class="item">
+
+      <button class="toggle-btn">🧩 Current Reality</button>
+
+      <div class="content">
+
+        Discusses the increasing mental health concerns in the digital age
+
+        and highlights the need for awareness and support through technology.
+
+      </div>
+
+    </div>
+
+
+
+    <div class="item">
+
+      <button class="toggle-btn">🌍 Digital Revolution</button>
+
+      <div class="content">
+
+        Technology and digital media play a crucial role in mental health
+
+        awareness through apps, online communities & campaigns.
+
+      </div>
+
+    </div>
+
+
+
+    <div class="item">
+
+      <button class="toggle-btn">🌐 Websites for Mental Health</button>
+
+      <div class="content">
+
+        Sites like MoodGYM, 7 Cups & Mind provide therapy & support groups.
+
+      </div>
+
+    </div>
+
+
+
+    <div class="item">
+
+      <button class="toggle-btn">📱 Mobile Apps</button>
+
+      <div class="content">
+
+        Apps like Calm, Headspace, BetterHelp help with stress & wellness.
+
+      </div>
+
+    </div>
+
+
+
+    <div class="item">
+
+      <button class="toggle-btn">📣 Social Media</button>
+
+      <div class="content">
+
+        Instagram & YouTube promote mental health using reels & hashtags.
+
+      </div>
+
+    </div>
+
+
+
+    <div class="item">
+
+      <button class="toggle-btn">🧰 Field Activity</button>
+
+      <div class="content">
+
+        Survey conducted among students to measure digital awareness impact.
+
+      </div>
+
+    </div>
+
+
+
+    <div class="item">
+
+      <button class="toggle-btn">⚙ Benefits & Challenges</button>
+
+      <div class="content">
+
+        Accessible awareness ✔ but misinformation & rural barriers ❌
+
+      </div>
+
+    </div>
+
+
+
+    <div class="item">
+
+      <button class="toggle-btn">🔮 Future Scope</button>
+
+      <div class="content">
+
+        AI-based emotional support & chatbots improve mental health globally.
+
+      </div>
+
+    </div>
+
+
+
+    <div class="item">
+
+      <button class="toggle-btn">📊 Survey Summary</button>
+
+      <div class="content">
+
+        Most students believe mental health is important after awareness.
+
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+
+
+
+
+<style>
+
+#report-grid h2 {
+
+  text-align: center;
+
+  color: #6a0dad;
+
+  margin-bottom: 25px;
+
+}
+
+
+
+.grid-box {
+
+  display: grid;
+
+  grid-template-columns: repeat(3,1fr);
+
+  gap: 18px;
+
+  max-width: 1000px;
+
+  margin: auto;
+
+}
+
+
+
+.item {
+
+  background: #f9f0ff;
+
+  border-radius: 14px;
+
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+
+  padding: 12px;
+
+  text-align: center;
+
+}
+
+
+
+.toggle-btn {
+
+  width: 100%;
+
+  background: #8e33ff;
+
+  color: white;
+
+  border: none;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  transition: 0.3s;
+
+}
+
+
+
+.toggle-btn:hover {
+
+  background: #a25bff;
+
+}
+
+
+
+.content {
+
+  margin-top: 12px;
+
+  background: #ffffff;
+
+  border-radius: 10px;
+
+  padding: 12px;
+
+  font-size: 15px;
+
+  display: none;
+
+  animation: fadeSlide 0.4s ease;
+
+}
+
+
+
+@keyframes fadeSlide {
+
+  from {opacity: 0; transform: translate(10px);}
+
+  to {opacity: 1; transform: translate(0);}
+
+}
+
+</style>
+
+
+
+
+
+<script>
+
+const buttons = document.querySelectorAll(".toggle-btn");
+
+
+
+buttons.forEach(btn=>{
+
+  btn.addEventListener("click", ()=>{
+
+    const content = btn.nextElementSibling;
+
+    content.style.display =
+
+      content.style.display === "block" ? "none" : "block";
+
+  });
+
+});
+
+</script>
+
+	
+
+	
+
+	<section id="survey result" style="margin-top:18px;">  
+
+    <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRmDULeNdHEUOwNaSXZddVg9bF5OveuNsWSM5NLRl4YZQPdIBtOr9cMrZNCWGXdOw5-BJMSeb-mnxYP/pubhtml?widget=true&amp;headers=false" 
+
+	class="button">📄 View survey result</a>
+
+  </section>
+
+
+
+  <section>
+
+    <h2>💬 Mental Health Awareness Quotes</h2>
+
+    <div id="quote-container" style="max-width:600px; margin:auto; padding:20px; background:#FFF8DC; border-radius:10px; text-align:center; font-style:italic; font-size:18px; color:#333;">
+
+      Loading quotes...
+
+    </div>
+
+  </section>
+
+
+
+  <script>
+
+    const quotes = [
+
+      "Mental health is not a destination, but a process.",
+
+      "You don’t have to control your thoughts.",
+
+      "It’s okay to not be okay.",
+
+      "Self-care is how you take your power back.",
+
+      "Your mental health is a priority.",
+
+      "Healing takes time.",
+
+      "Take care of your mental health as you do your body.",
+
+      "You are not alone in your struggle.",
+
+      "Every day may not be good, but there is good in every day."
+
+    ];
+
+    let index = 0;
+
+    const quoteContainer = document.getElementById('quote-container');
+
+    function showQuote() {
+
+      quoteContainer.innerText = quotes[index];
+
+      index = (index + 1) % quotes.length;
+
+    }
+
+    showQuote();
+
+    setInterval(showQuote, 5000);
+
+  </script>
+
+
+
+ `
+
+    <h3>🧠 Calm – Meditation & Relaxation</h3>
+
+    <p>Calm helps reduce stress, improve focus, and sleep better with guided meditation.</p>
+
+    <a href="https://play.google.com/store/apps/details?id=com.calm.android" 
+
+       target="_blank" 
+
+       style="display:inline-block; 
+
+              margin-top:15px; 
+
+              padding:12px 22px; 
+
+              background:blue; 
+
+              color:white; 
+
+              border-radius:10px; 
+
+              text-decoration:none; 
+
+              font-size:16px; 
+
+              font-weight:bold;">
+
+       📲 Download App
+
+    </a>
+
+  `;
+
+
+
+
+
+  <footer>
+
+    <p>© 2025 Project by Avishkar & Aditi | Modern College</p>
+
+  </footer>
+
+
+
+</body>
+
+</html>
